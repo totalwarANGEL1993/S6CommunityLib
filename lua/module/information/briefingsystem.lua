@@ -1193,7 +1193,12 @@ function Lib.BriefingSystem.Local:DisplayPageParallaxes(_PlayerID, _PageID)
                 local Animation = table.copy(Page.Parallax[i]);
                 Animation.Started = XGUIEng.GetSystemTime();
                 self.Briefing[_PlayerID].ParallaxLayers[i] = Animation;
+                XGUIEng.ShowWidget(self.ParallaxWidgets[i][1], 1);
             end
+        end
+    else
+        for i= 1, 6, 1 do
+            XGUIEng.ShowWidget(self.ParallaxWidgets[i][1], 0);
         end
     end
 end
@@ -1651,7 +1656,7 @@ function Lib.BriefingSystem.Local:ActivateCinematicMode(_PlayerID)
             self.ParallaxWidgets.Pushed[self.ParallaxWidgets[i][2]] = true;
             XGUIEng.PushPage(self.ParallaxWidgets[i][2], false);
         end
-        XGUIEng.ShowWidget(self.ParallaxWidgets[i][1], 1);
+        XGUIEng.ShowWidget(self.ParallaxWidgets[i][1], 0);
 
         XGUIEng.SetMaterialTexture(self.ParallaxWidgets[i][1], 0, "");
         XGUIEng.SetMaterialColor(self.ParallaxWidgets[i][1], 0, 255, 255, 255, 0);
