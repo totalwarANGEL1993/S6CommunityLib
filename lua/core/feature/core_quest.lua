@@ -115,7 +115,7 @@ function Lib.Core.Quest:OverrideDisplayQuestObjective()
 
         local QuestObjectivesPath = "/InGame/Root/Normal/AlignBottomLeft/Message/QuestObjectives";
         local QuestObjectiveContainer = QuestObjectivesPath .. "/Message";
-        if Quest.Visible == false then
+        if Quest == nil or Quest.Visible == false then
             XGUIEng.ShowWidget(QuestObjectiveContainer .. "/BGDeco", 1);
             XGUIEng.SetText(QuestObjectiveContainer .. "/Text", "");
         end

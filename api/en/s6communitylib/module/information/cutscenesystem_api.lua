@@ -4,6 +4,16 @@
 --- by the game engine. Cutscenes are characterized by
 --- smooth camera transitions.
 ---
+--- Cutscenes use only two types of events:
+--- * CAMERA_EVENT - To set the camera parameters
+--- * SCRIPT_EVENT - To control the flight.
+--- 
+--- To make cutscenes work as intended, you must add 2 SCRIPT_EVENT
+--- to the event collection. The first must be at turn 0 and must
+--- execute `CutsceneFlightStarted(MAX_TURN)`. The second must be
+--- at the final turn (the number you have to pass as MAX_TURN) and
+--- execute `CutsceneFlightFinished()`.
+---
 
 --- Initializes the builder for a cutscene.
 --- 

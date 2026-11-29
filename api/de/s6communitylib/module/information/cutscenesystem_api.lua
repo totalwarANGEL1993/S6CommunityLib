@@ -4,6 +4,16 @@
 --- Spiel-Engine wiedergegeben werden können. Zwischensequenzen zeichnen sich
 --- durch flüssige Kamerabewegungen aus.
 ---
+--- Cutscenes benutzen hauptsächlich zwei verschiedene Eventtypen:
+--- * CAMERA_EVENT - Hier werden die Parameter der Kamera bestimmt
+--- * SCRIPT_EVENT - Steuert, wenn ein Flight beginnt und endet.
+--- 
+--- Damit Cutscenes korrekt funktionieren, müssen zwei SCRIPT_EVENT
+--- hinzugefügt werden. Das erste muss in der Timeline bei Turn 0
+--- stehen und `CutsceneFlightStarted(LAENGE_IN_TURNS)` aufrufen.
+--- Das zweite muss in der Timeline beim letzten Turn des Flight
+--- stehen (LAENGE_IN_TURNS muss mit dieser Zahl ersetzt werden)
+--- und `CutsceneFlightFinished()` aufrufen.
 
 --- Initialisiert den Builder für eine Cutscene.
 --- 
