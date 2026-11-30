@@ -634,7 +634,7 @@ end
 --- Forces the interruption of a quest, even if it has not been triggered yet.
 ---
 --- @param _QuestName   string Name of the quest
---- @param _EndetQuests string Quests already ended to interrupt
+--- @param _EndetQuests boolean Quests already ended to interrupt
 ---
 function Reprisal_QuestForceInterrupt(_QuestName, _EndetQuests)
 end

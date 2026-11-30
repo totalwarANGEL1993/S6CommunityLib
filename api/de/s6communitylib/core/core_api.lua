@@ -488,21 +488,24 @@ API.ConvertPlaceholders = ConvertPlaceholders;
 
 --- Gibt eine Nachricht in das Debug-Textfenster aus.
 --- @param _Text any Text als String oder Tabelle
-function AddNote(_Text)
+--- @param ... unknown Beliebige Bools, Strings und Zahlen
+function AddNote(_Text, ...)
 end
 API.Note = AddNote;
 
 --- Gibt eine Nachricht in das Debug-Textfenster aus. Die Nachricht bleibt bestehen, bis sie
 --- aktiv entfernt wird.
 --- @param _Text any Text als String oder Tabelle
-function AddStaticNote(_Text)
+--- @param ... unknown Beliebige Bools, Strings und Zahlen
+function AddStaticNote(_Text, ...)
 end
 API.StaticNote = AddStaticNote;
 
 --- Gibt eine Nachricht in das Nachrichtenfenster aus.
 --- @param _Text any Text als String oder Tabelle
 --- @param _Sound? string Sound zum Abspielen
-function AddMessage(_Text, _Sound)
+--- @param ... unknown Beliebige Bools, Strings und Zahlen
+function AddMessage(_Text, _Sound, ...)
 end
 API.Message = AddMessage;
 

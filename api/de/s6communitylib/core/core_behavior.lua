@@ -661,7 +661,7 @@ end
 --- Unterbricht einen Quest, selbst wenn dieser noch nicht ausgelöst wurde.
 ---
 --- @param _QuestName   string Name des Quest
---- @param _EndetQuests string Bereits beendete unterbrechen
+--- @param _EndetQuests boolean Bereits beendete unterbrechen
 ---
 function Reprisal_QuestForceInterrupt(_QuestName, _EndetQuests)
 end

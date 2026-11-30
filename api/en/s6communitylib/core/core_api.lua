@@ -480,21 +480,24 @@ API.ConvertPlaceholders = ConvertPlaceholders;
 
 --- Prints a message into the debug text window.
 --- @param _Text any Text as string or table
-function AddNote(_Text)
+--- @param ... unknown Any strings, numbers, bools for placeholders
+function AddNote(_Text, ...)
 end
 API.Note = AddNote;
 
 --- Prints a message into the debug text window. The messages stays until it
 --- is actively removed.
 --- @param _Text any Text as string or table
-function AddStaticNote(_Text)
+--- @param ... unknown Any strings, numbers, bools for placeholders
+function AddStaticNote(_Text, ...)
 end
 API.StaticNote = AddStaticNote;
 
 --- Prints a message into the message window.
 --- @param _Text any Text as string or table
 --- @param _Sound? string Sound to play
-function AddMessage(_Text, _Sound)
+--- @param ... unknown Any strings, numbers, bools for placeholders
+function AddMessage(_Text, _Sound, ...)
 end
 API.Message = AddMessage;
 

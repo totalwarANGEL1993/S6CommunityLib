@@ -11,17 +11,17 @@ function SetCattleBreedingParameters(_Data)
     local CattleFeedingTimer = _Data.FeedingTimer or 0;
     local CattleStarveChance = _Data.StarveChance or 35;
 
-    ExecuteLocal([[Lib.LifestockSystem.Global.CattleBasePrice = %d]], CattleBasePrice);
+    ExecuteLocal([[Lib.LifestockSystem.Local.CattleBasePrice = %d]], CattleBasePrice);
     Lib.LifestockSystem.Global.CattleBasePrice = CattleBasePrice;
     ExecuteLocal([[MerchantSystem.BasePrices[Goods.G_Cow] = %d]], CattleGrainCost);
     MerchantSystem.BasePrices[Goods.G_Cow] = CattleBasePrice;
-    ExecuteLocal([[Lib.LifestockSystem.Global.CattleGrainCost = %d]], CattleGrainCost);
+    ExecuteLocal([[Lib.LifestockSystem.Local.CattleGrainCost = %d]], CattleGrainCost);
     Lib.LifestockSystem.Global.CattleGrainCost = CattleGrainCost;
-    ExecuteLocal([[Lib.LifestockSystem.Global.CattleGrainUpkeep = %d]], CattleGrainUpkeep);
+    ExecuteLocal([[Lib.LifestockSystem.Local.CattleGrainUpkeep = %d]], CattleGrainUpkeep);
     Lib.LifestockSystem.Global.CattleGrainUpkeep = CattleGrainUpkeep;
-    ExecuteLocal([[Lib.LifestockSystem.Global.CattleFeedingTimer = %d]], CattleFeedingTimer);
+    ExecuteLocal([[Lib.LifestockSystem.Local.CattleFeedingTimer = %d]], CattleFeedingTimer);
     Lib.LifestockSystem.Global.CattleFeedingTimer = CattleFeedingTimer;
-    ExecuteLocal([[Lib.LifestockSystem.Global.CattleStarveChance = %d]], CattleStarveChance);
+    ExecuteLocal([[Lib.LifestockSystem.Local.CattleStarveChance = %d]], CattleStarveChance);
     Lib.LifestockSystem.Global.CattleStarveChance = CattleStarveChance;
 end
 API.ConfigureCattleBreeding = SetCattleBreedingParameters;
@@ -37,17 +37,17 @@ function SetSheepBreedingParameters(_Data)
     local SheepFeedingTimer = _Data.SheepFeedingTimer or 0;
     local SheepStarveChance = _Data.SheepStarveChance or 35;
 
-    ExecuteLocal([[Lib.LifestockSystem.Global.SheepBasePrice = %d]], SheepBasePrice);
+    ExecuteLocal([[Lib.LifestockSystem.Local.SheepBasePrice = %d]], SheepBasePrice);
     Lib.LifestockSystem.Global.SheepBasePrice = SheepBasePrice;
     ExecuteLocal([[MerchantSystem.BasePrices[Goods.G_Sheep] = %d]], SheepBasePrice);
     MerchantSystem.BasePrices[Goods.G_Sheep] = SheepBasePrice;
-    ExecuteLocal([[Lib.LifestockSystem.Global.SheepGrainCost = %d]], SheepGrainCost);
+    ExecuteLocal([[Lib.LifestockSystem.Local.SheepGrainCost = %d]], SheepGrainCost);
     Lib.LifestockSystem.Global.SheepGrainCost = SheepGrainCost;
-    ExecuteLocal([[Lib.LifestockSystem.Global.SheepGrainUpkeep = %d]], SheepGrainUpkeep);
+    ExecuteLocal([[Lib.LifestockSystem.Local.SheepGrainUpkeep = %d]], SheepGrainUpkeep);
     Lib.LifestockSystem.Global.SheepGrainUpkeep = SheepGrainUpkeep;
-    ExecuteLocal([[Lib.LifestockSystem.Global.SheepFeedingTimer = %d]], SheepFeedingTimer);
+    ExecuteLocal([[Lib.LifestockSystem.Local.SheepFeedingTimer = %d]], SheepFeedingTimer);
     Lib.LifestockSystem.Global.SheepFeedingTimer = SheepFeedingTimer;
-    ExecuteLocal([[Lib.LifestockSystem.Global.SheepStarveChance = %d]], SheepStarveChance);
+    ExecuteLocal([[Lib.LifestockSystem.Local.SheepStarveChance = %d]], SheepStarveChance);
     Lib.LifestockSystem.Global.SheepStarveChance = SheepStarveChance;
 end
 API.ConfigureSheepBreeding = SetSheepBreedingParameters;
