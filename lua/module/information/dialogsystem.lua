@@ -674,12 +674,12 @@ function Lib.DialogSystem.Local:EndDialog(_PlayerID, _DialogName, _Dialog)
         Game.GameTimeSetFactor(_PlayerID, self.Dialog[_PlayerID].Backup.Speed);
     end
     if self.Dialog[_PlayerID].RestoreCamera then
-        if self.Dialog[_PlayerID].Background then
+        -- if self.Dialog[_PlayerID].Background then
             local Cam = self.Dialog[_PlayerID].Backup.Camera;
             Camera.RTS_SetLookAtPosition(Cam[1], Cam[2]);
             Camera.RTS_SetRotationAngle(Cam[3]);
             Camera.RTS_SetZoomFactor(Cam[4]);
-        end
+        -- end
     end
     StopVoice("DialogSpeech");
 

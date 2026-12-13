@@ -212,7 +212,7 @@ function Lib.Damage.Global:OverwriteVulnerabilityFunctions()
     MakeInvulnerable = function(_Entity)
         if IsExisting(_Entity) then
             local ID = GetID(_Entity);
-            Lib.Damage.Global.InvulnerableList[ID] = nil;
+            Lib.Damage.Global.InvulnerableList[ID] = true;
             Logic.SetEntityInvulnerabilityFlag(ID, 1);
         end
     end
@@ -220,7 +220,7 @@ function Lib.Damage.Global:OverwriteVulnerabilityFunctions()
     MakeVulnerable = function(_Entity)
         if IsExisting(_Entity) then
             local ID = GetID(_Entity);
-            Lib.Damage.Global.InvulnerableList[ID] = true;
+            Lib.Damage.Global.InvulnerableList[ID] = nil;
             Logic.SetEntityInvulnerabilityFlag(ID, 0);
         end
     end
