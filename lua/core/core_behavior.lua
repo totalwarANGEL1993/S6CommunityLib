@@ -2056,7 +2056,7 @@ end
 
 function B_Goal_MapScriptFunction:CustomFunction(_Quest)
     if type(self.FuncName) == "function" then
-        return self.FuncName(unpack(self.i47ya_6aghw_frxil));
+        return self.FuncName(unpack(self:GetExtraParameters()));
     end
     return _G[self.FuncName](self, _Quest);
 end
@@ -2968,7 +2968,7 @@ end
 
 function B_Reprisal_MapScriptFunction:CustomFunction(_Quest)
     if type(self.FuncName) == "function" then
-        self.FuncName(unpack(self.i47ya_6aghw_frxil));
+        self.FuncName(unpack(self:GetExtraParameters()));
         return;
     end
     _G[self.FuncName](self, _Quest);
@@ -6804,7 +6804,7 @@ end
 
 function B_Trigger_MapScriptFunction:CustomFunction(_Quest)
     if type(self.FuncName) == "function" then
-        return self.FuncName(unpack(self.i47ya_6aghw_frxil));
+        return self.FuncName(unpack(self:GetExtraParameters()));
     end
     return _G[self.FuncName](self, _Quest);
 end

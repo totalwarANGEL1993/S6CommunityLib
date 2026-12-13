@@ -674,7 +674,7 @@ end
 --- -- equivalent to: ReplaceEntity("block", Entities.XD_ScriptEntity);</pre>
 --- <b>Attention:</b> Not available via the assistant!
 ---
---- @param _Function string any of the function or function reference
+--- @param _Function any any of the function or function reference
 --- @param ... any Optional parameters
 ---
 function Reprisal_MapScriptFunction(_Function, ...)

@@ -42,6 +42,7 @@ ParallaxAnimationTypes = {
 --- * `SetOnFinish(_Function)`:      Funktion, die beim Ende des Briefing ausgeführt wird.
 --- * `BeginPage()`:                 Eröffnet den `PageBuilder`.
 --- * `Redirect(_Target)`:           Springt zur Seite mit dem angegebenen Namen. Keine Angabe beendet das Briefing an dieser Stelle.
+--- * `GetPage(_NameOrID)`:          Gibt die Seite mit dem Identifikator zurück.
 --- * `Start()`:                     Startet das Briefing.
 --- 
 --- #### Functions `PageBuilder`:
@@ -63,6 +64,7 @@ ParallaxAnimationTypes = {
 --- * `BeginCameraAnimation()`:    Eröffnet den `CameraAnimationBuilder`.
 --- * `BeginParallaxAnimation()`:  Eröffnet den `ParallaxAnimationBuilder`.
 --- * `BeginChoice()`:             Eröffnet den `ChoiceBuilder`.
+--- * `GetChoice()`:               Gibt die gewählte Option zurück.
 --- * `EndPage()`:                 Beendet den `PageBuilder` und kehrt zum `BriefingBuilder` zurück.
 --- 
 --- #### Functions `CameraBuilder`:

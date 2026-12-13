@@ -25,16 +25,17 @@ function LoadBehaviors()
             _G["B_" .. Behavior.Name].new = function(self, ...)
                 local parameter = {...};
                 local behavior = table.copy(self);
-                -- Raw parameters
-                behavior.i47ya_6aghw_frxil = {};
-                -- Overhead parameters
-                behavior.v12ya_gg56h_al125 = {};
+                -- Extra parameters
+                behavior.__ExtraBehaviorParameters = {};
+                behavior.GetExtraParameters = function(_this)
+                    return _this.__ExtraBehaviorParameters;
+                end
+                -- Set parameters
                 for j= 1, #parameter, 1 do
-                    table.insert(behavior.v12ya_gg56h_al125, parameter[j]);
                     if self.Parameter and self.Parameter[j] ~= nil then
                         behavior:AddParameter(j-1, parameter[j]);
                     else
-                        table.insert(behavior.i47ya_6aghw_frxil, parameter[j]);
+                        table.insert(behavior.__ExtraBehaviorParameters, parameter[j]);
                     end
                 end
                 return behavior;
@@ -74,7 +75,7 @@ function RegisterBehavior(_Behavior)
                 and not _self.DEBUG_ERROR_FOUND
                 and _self:Debug(_quest)
                 then
-                    _self.DEBUG_ERROR_FOUND = true
+                    _self.DEBUG_ERROR_FOUND = true;
                 end
                 return _self:CustomFunction_Orig(_quest);
             end

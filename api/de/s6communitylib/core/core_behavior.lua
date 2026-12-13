@@ -704,7 +704,7 @@ end
 --- <p>
 --- <b>Achtung:</b> Nicht über den Assistenten verfügbar!
 ---
---- @param _Function string any der Funktion oder Funktionsreferenz
+--- @param _Function any any der Funktion oder Funktionsreferenz
 --- @param ... any Optional parameters
 ---
 function Reprisal_MapScriptFunction(_Function, ...)

@@ -462,9 +462,10 @@ function Lib.Quest.Global:SerializeBehavior(_Data, _CustomType, _Typ)
         else
             Info = Info.. ", " ..tostring(FunctionName);
         end
-        if _Data.Data and _Data.Data[1].i47ya_6aghw_frxil and #_Data.Data[1].i47ya_6aghw_frxil > 0 then
-            for j= 1, #_Data.Data[1].i47ya_6aghw_frxil, 1 do
-                Info = Info.. ", (" ..type(_Data.Data[1].i47ya_6aghw_frxil[j]).. ") " ..tostring(_Data.Data[1].i47ya_6aghw_frxil[j]);
+        if _Data.Data and _Data.Data[1].GetExtraParameters and #_Data.Data[1]:GetExtraParameters() > 0 then
+            local ExtraParameters = _Data.Data[1]:GetExtraParameters();
+            for j= 1, #ExtraParameters, 1 do
+                Info = Info.. ", (" ..type(ExtraParameters[j]).. ") " ..tostring(ExtraParameters[j]);
             end
         end
     else

@@ -172,7 +172,7 @@ function Lib.Patch.Global:FixDestroyAllPlayerUnits()
             if #playerEntities == 0 or #playerEntities == #illegalEntities then
                 objective.Completed = true;
             end
-        elseif objectiveType == Objective.Distance then
+        elseif objectiveType == Objective.Distance and objective.Data[1] ~= -65565 then
             objective.Completed = Lib.Core.Quest:IsQuestPositionReached(this, objective);
         else
             return this:IsObjectiveCompleted_Orig_Patch(objective);
@@ -549,7 +549,7 @@ function Lib.Patch.Local:FixBigCathedralName()
 end
 
 -- -------------------------------------------------------------------------- --
--- Cathedral name
+-- Costs without main buildings
 
 function Lib.Patch.Local:FixMissingMainBuildingStart()
     AreCostsAffordable = function(_Costs, _GoodsInSettlementBoolean)

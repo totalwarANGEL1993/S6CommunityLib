@@ -23,6 +23,7 @@
 --- * `SetOnFinish(_Function)`:      Funktion, die beim Ende des Briefing ausgeführt wird.
 --- * `BeginPage()`:                 Eröffnet den `PageBuilder`.
 --- * `Redirect(_Target)`:           Springt zur Seite mit dem angegebenen Namen. Keine Angabe beendet das Briefing an dieser Stelle.
+--- * `GetPage(_NameOrID)`:          Gibt die Seite mit dem Identifikator zurück.
 --- * `Start()`:                     Startet das Briefing.
 --- 
 --- #### Functions `PageBuilder`:
@@ -47,6 +48,7 @@
 --- * `UsePerformanceMode(_Flag)`: Deaktiviert verschiedene Grafikeffekte um Performance zu verbessern.
 --- * `UseSkipping(_Flag)`:        Die Seite kann übersprungen werden.
 --- * `BeginChoice()`:             Eröffnet den `ChoiceBuilder`.
+--- * `GetChoice()`:               Gibt die gewählte Option zurück.
 --- * `EndPage()`:                 Beendet den `PageBuilder` und kehrt zum `BriefingBuilder` zurück.
 --- 
 --- #### Functions `ChoiceBuilder`:

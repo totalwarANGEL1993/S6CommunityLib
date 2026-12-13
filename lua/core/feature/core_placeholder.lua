@@ -312,40 +312,55 @@ function ConvertPlaceholders(_Text)
 end
 API.ConvertPlaceholders = ConvertPlaceholders;
 
-function AddNote(_Text)
-    _Text = ConvertPlaceholders(Localize(_Text));
+function AddNote(_Text, ...)
+    local arg = {...};
     if not IsLocalScript() then
-        ExecuteLocal([[AddNote("%s")]], _Text);
+        local Params = Internal_MessageArgHelper(arg);
+        ExecuteLocal([[AddNote("%s"%s)]], _Text, Params);
         return;
     end
     if _Text:find("^[A-Za-z0-9_]+/[A-Za-z0-9_]+$") then
         _Text = GetStringText(_Text);
+    end
+    _Text = ConvertPlaceholders(Localize(_Text));
+    if #arg > 0 then
+        _Text = string.format(_Text, unpack(arg));
     end
     GUI.AddNote(_Text);
 end
 API.Note = AddNote;
 
-function AddStaticNote(_Text)
-    _Text = ConvertPlaceholders(Localize(_Text));
+function AddStaticNote(_Text, ...)
+    local arg = {...};
     if not IsLocalScript() then
-        ExecuteLocal([[AddStaticNote("%s")]], _Text);
+        local Params = Internal_MessageArgHelper(arg);
+        ExecuteLocal([[AddStaticNote("%s"%s)]], _Text, Params);
         return;
     end
     if _Text:find("^[A-Za-z0-9_]+/[A-Za-z0-9_]+$") then
         _Text = GetStringText(_Text);
+    end
+    _Text = ConvertPlaceholders(Localize(_Text));
+    if #arg > 0 then
+        _Text = string.format(_Text, unpack(arg));
     end
     GUI.AddStaticNote(_Text);
 end
 API.StaticNote = AddStaticNote;
 
-function AddMessage(_Text, _Sound)
-    _Text = ConvertPlaceholders(Localize(_Text));
+function AddMessage(_Text, _Sound, ...)
+    local arg = {...};
     if not IsLocalScript() then
-        ExecuteLocal([[AddMessage("%s", "%s")]], _Text, _Sound or "");
+        local Params = Internal_MessageArgHelper(arg);
+        ExecuteLocal([[AddMessage("%s", "%s"%s)]], _Text, _Sound or "", Params);
         return;
     end
     if _Text:find("^[A-Za-z0-9_]+/[A-Za-z0-9_]+$") then
         _Text = GetStringText(_Text);
+    end
+    _Text = ConvertPlaceholders(Localize(_Text));
+    if #arg > 0 then
+        _Text = string.format(_Text, unpack(arg));
     end
     Message(_Text, (_Sound and _Sound ~= "" and _Sound:gsub("/", "\\")) or nil);
 end
@@ -439,4 +454,20 @@ function CountTextLines(_Text, _LineLength)
     return Lib.Core.Placeholder:GetAmountOfLines(_Text, _LineLength);
 end
 API.CountTextLines = CountTextLines;
+
+--
+
+function Internal_MessageArgHelper(_Args)
+    local Params = "";
+    for i= 1, #_Args do
+        if type(_Args[i]) == "string" then
+            Params = Params .. ", \"" .. _Args[i] .. "\"";
+        elseif type(_Args[i]) == "number" then
+            Params = Params .. ", " .. tostring(_Args[i]);
+        else
+            Params = Params .. ", nil";
+        end
+    end
+    return Params;
+end
 

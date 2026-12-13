@@ -289,12 +289,13 @@ function Lib.BriefingSystem.Global:CreateBriefingAddPage(_Briefing)
         end
         Page.DialogCamera = false;
 
-        Page.GetSelected = function(_Page)
+        Page.GetChoice = function(_Page)
             if _Page.MC then
                 return _Page.MC.Selected or 0;
             end
             return 0;
         end
+        Page.GetSelected = Page.GetChoice;
 
         Page.UseBigBars = function(_Page, _BigBars)
             _Page.BigBars = _BigBars == true;
@@ -353,6 +354,11 @@ function Lib.BriefingSystem.Global:CreateBriefingAddPage(_Briefing)
 
         Page.SetFaderAlpha = function(_Page, _FaderAlpha)
             _Page.FaderAlpha = _FaderAlpha;
+            return _Page;
+        end
+
+        Page.SetFarClipPlane = function(_Page, _FarClipPlane)
+            _Page.FarClipPlane = _FarClipPlane;
             return _Page;
         end
 
@@ -415,7 +421,7 @@ function Lib.BriefingSystem.Global:CreateBriefingPageSetParallaxAnimation(_Page)
             Entry.Type = ParallaxAnimationTypes.DEFAULT;
             Entry.Duration = 2 * 60;
 
-            Entry.Parallax.SetType = function(_this, _Type)
+            Entry.SetType = function(_this, _Type)
                 _this.Type = _Type;
                 return _this;
             end

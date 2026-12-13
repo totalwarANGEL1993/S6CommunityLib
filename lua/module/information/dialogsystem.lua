@@ -219,12 +219,13 @@ function Lib.DialogSystem.Global:CreateDialogAddPage(_Dialog)
         Page.DialogCamera = false;
         Page.AutoSkip = false;
 
-        Page.GetSelected = function(_Page)
+        Page.GetChoice = function(_Page)
             if _Page.MC then
                 return _Page.MC.Selected or 0;
             end
             return 0;
         end
+        Page.GetSelected = Page.GetChoice;
 
         Page.SetName = function(_Page, _Name)
             _Page.Name = _Name;
@@ -818,6 +819,9 @@ function Lib.DialogSystem.Local:DisplayPageText(_PlayerID, _PageID)
     XGUIEng.ShowWidget(SubtitlesWidget.. "/BG", 1);
 
     local Text = ConvertPlaceholders(Localize(Page.Text));
+    if Text:find("^[A-Za-z0-9_]+/[A-Za-z0-9_]+$") then
+        Text = GetStringText(Text);
+    end
     local Extension = "";
     if not Page.AutoSkip and not Page.MC then
         Extension = GetStringText("Lib_Strings/Information_DialogSystem_Continue");
