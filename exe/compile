@@ -80,6 +80,7 @@ cat lua/core/core*.lua >> var/output/s6communitylib/single/questsystembehavior.l
 cat lua/module/fix/damage*.lua >> var/output/s6communitylib/single/questsystembehavior.lua
 cat lua/module/fix/patch*.lua >> var/output/s6communitylib/single/questsystembehavior.lua
 cat lua/module/diplomacy/diplomacy*.lua >> var/output/s6communitylib/single/questsystembehavior.lua
+cat lua/module/city/aiproduction*.lua >> var/output/s6communitylib/single/questsystembehavior.lua
 cat lua/module/city/construction*.lua >> var/output/s6communitylib/single/questsystembehavior.lua
 cat lua/module/city/lifestocksystem*.lua >> var/output/s6communitylib/single/questsystembehavior.lua
 cat lua/module/city/militiasystem*.lua >> var/output/s6communitylib/single/questsystembehavior.lua

@@ -271,7 +271,9 @@
         "GetEntityTypeForClimatezone",
         "PlayerActiveNeeds",
         "GetBuildingIDAlsoWhenWorkerIsSelected",
-        "g_OverrideTextKeyPattern"
+        "g_OverrideTextKeyPattern",
+        "FillOutStocksOfPlayer",
+        "CanGoodBeAdded"
     ],
     "Lua.workspace.ignoreDir": [
         "demo",
