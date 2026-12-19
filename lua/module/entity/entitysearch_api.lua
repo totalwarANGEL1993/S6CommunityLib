@@ -27,8 +27,8 @@ end
 API.SearchEntitiesOfCategoryInTerritory = SearchEntitiesOfCategoryInTerritory;
 API.GetEntitiesOfCategoryInTerritory = SearchEntitiesOfCategoryInTerritory;
 
-function SearchEntitiesByScriptname(_Pattern)
-    return Lib.EntitySearch.Shared:SearchEntitiesByScriptname(_Pattern);
+function SearchEntitiesByScriptname(_Pattern, _PlayerEntitiesOnly)
+    return Lib.EntitySearch.Shared:SearchEntitiesByScriptname(_Pattern, _PlayerEntitiesOnly);
 end
 API.SearchEntitiesByScriptname = SearchEntitiesByScriptname;
 
@@ -42,8 +42,8 @@ function DropSearchFilter(_Identifier)
 end
 API.DropSearchFilter = DropSearchFilter;
 
-function CommenceEntitySearch(_Filter)
-    return Lib.EntitySearch.Shared:IterateOverEntities(_Filter);
+function CommenceEntitySearch(_Filter, _PlayerEntitiesOnly)
+    return Lib.EntitySearch.Shared:IterateOverEntities(_Filter, _PlayerEntitiesOnly);
 end
 API.CommenceEntitySearch = CommenceEntitySearch;
 

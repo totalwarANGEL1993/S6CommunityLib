@@ -28,7 +28,7 @@ API.CreateIOBuildingSite = CreateIOBuildingSite;
 --- A construction site was finished.
 ---
 --- #### Parameters:
---- - `ScriptName`: <b>string</b> Scriptname of site
+--- * `ScriptName`: <b>string</b> Scriptname of site
 --- * `PlayerID`:   <b>integer</b> ID of activating player
 --- * `BuildingID`: <b>integer</b> ID of constructed building
 Report.InteractiveSiteBuild = anyInteger;

@@ -226,7 +226,7 @@ function Lib.Damage.Global:OverwriteVulnerabilityFunctions()
     end
 
     -- Legacy support
-    function API.SetEntityVulnerableFlag(_Entity, _Flag)
+    API.SetEntityVulnerableFlag = function(_Entity, _Flag)
         if _Flag then
             MakeInvulnerable(_Entity);
         else
@@ -239,13 +239,9 @@ function Lib.Damage.Global:OnEntityHurtEntity(_EntityID1, _PlayerID1, _EntityID2
     -- Get involved entities
     local AggressorID = self:GetTrueEntityID(_EntityID1);
     local TargetID = self:GetTrueEntityID(_EntityID2);
-    if AggressorID == 0 or TargetID == 0 then
+    if not IsExisting(AggressorID) or not IsExisting(TargetID) then
         return;
     end
-
-    -- Set initial invulnerability
-    Logic.SetEntityInvulnerabilityFlag(TargetID, 1);
-
     -- Do not touch the invincible
     if self.InvulnerableList[TargetID] then
         return;
@@ -289,9 +285,7 @@ function Lib.Damage.Global:OnEntityHurtEntity(_EntityID1, _PlayerID1, _EntityID2
     Damage = math.min(Health, math.max(1, math.ceil(Damage)));
     Logic.SetEntityInvulnerabilityFlag(TargetID, 0);
     Logic.HurtEntity(TargetID, Damage);
-
-    -- Reset invulnerability
-    if Health > Damage then
+    if Health - Damage >= 1 then
         Logic.SetEntityInvulnerabilityFlag(TargetID, 1);
     end
 end

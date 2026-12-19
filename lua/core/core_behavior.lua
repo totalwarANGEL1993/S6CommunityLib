@@ -795,7 +795,7 @@ function B_Goal_UnitsOnTerritory:GetEntities(_TerritoryID, _PlayerID, _Category)
         for i=0,8 do
             local NumLast = 0;
             repeat
-                Units = {Logic.GetEntitiesOfCategoryInTerritory(_TerritoryID, i, _PlayerID, NumLast)};
+                Units = {Logic.GetEntitiesOfCategoryInTerritory(_TerritoryID, i, _Category, NumLast)};
                 PlayerEntities = Array_Append(PlayerEntities, Units);
                 NumLast = NumLast + #Units;
             until #Units == 0;

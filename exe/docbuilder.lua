@@ -34,8 +34,9 @@ function LibScribe:ReplaceSimpleMarkdownWithHtml(_File)
     nfc = nfc:gsub("%s+```\n", "</code></pre>");
     nfc = nfc:gsub("```xml\n", "<pre><code class=\"language-xml\">");
     nfc = nfc:gsub("%s+xml```\n", "</code></pre>");
-    nfc = nfc:gsub("%s%*%s*(.-)\n", "<li>%1</li>");
     nfc = nfc:gsub("`(.-)`", "<code>%1</code>");
+    nfc = nfc:gsub("%*%*(.-)%*%*", "<b>%1</b>");
+    nfc = nfc:gsub("\\\\", "<br>");
     -- Replace parameter types
     nfc = nfc:gsub("</span>%s+any%s", "</span> <b>any</b> ");
     nfc = nfc:gsub("</span>%s+?%sany%s", "</span> (optional) <b>any</b> ");

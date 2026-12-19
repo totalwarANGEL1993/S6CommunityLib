@@ -6,9 +6,9 @@
 
 
 
---- Sucht alle Entitäten des Spielers.
+--- Sucht alle Entitäten des Spielers.--- 
 --- @param _PlayerID integer ID des Spielers
---- @param _WithoutDefeatResistant boolean Ignoriere niederlageirrelevant
+--- @param _WithoutDefeatResistant boolean Ignoriere Entities, die Niederlage überstehen
 --- @return table Results Liste mit Entitäten
 function SearchEntities(_PlayerID, _WithoutDefeatResistant)
     return {};
@@ -60,10 +60,15 @@ API.GetEntitiesOfCategoryInTerritory = SearchEntitiesOfCategoryInTerritory;
 
 --- Sucht Entitäten mit einem Skriptnamen, der zu dem Muster passt.
 ---
---- **Hinweis**: Siehe dazu Pattern Matching in Lua 5.1 für mehr Infos!
+--- <p><b>Hinweis:</b> Siehe dazu Pattern Matching in Lua 5.1 für mehr Infos!</p>
+--- 
+--- <p><b>Achtung:</b> Wenn die Suche nicht auf Spielerentitäten begrenzt wird, 
+--- kann sie lange dauern und zu Rucklern führen.</p>
+---
 --- @param _Pattern string Suchmuster
 --- @return table Results Liste mit Entitäten
-function SearchEntitiesByScriptname(_Pattern)
+--- @param _PlayerEntitiesOnly boolean Landschaftsobjekte ignorieren (schnellere Suche)
+function SearchEntitiesByScriptname(_Pattern, _PlayerEntitiesOnly)
     return {};
 end
 API.SearchEntitiesByScriptname = SearchEntitiesByScriptname;
@@ -86,6 +91,9 @@ API.DropSearchFilter = DropSearchFilter;
 --- Ein Filter ist eine Funktion, die für jede gefundene Entität prüft, ob sie
 --- zur Ergebnismenge gehört oder nicht. Um die Filterung durchzuführen, wird
 --- der Name angegeben unter dem die Funktion gespeichert wurde.
+--- 
+--- <p><b>Achtung:</b> Wenn die Suche nicht auf Spielerentitäten begrenzt wird, 
+--- kann sie lange dauern und zu Rucklern führen.</p>
 ---
 --- #### Example:
 --- Dieser Filter akzeptiert alle Entitäten von Spieler 1.
@@ -103,7 +111,8 @@ API.DropSearchFilter = DropSearchFilter;
 --- 
 --- @param _Filter any
 --- @return table Results Liste mit Entitäten
-function CommenceEntitySearch(_Filter)
+--- @param _PlayerEntitiesOnly boolean Landschaftsobjekte ignorieren (schnellere Suche)
+function CommenceEntitySearch(_Filter, _PlayerEntitiesOnly)
     return {};
 end
 API.CommenceEntitySearch = CommenceEntitySearch;

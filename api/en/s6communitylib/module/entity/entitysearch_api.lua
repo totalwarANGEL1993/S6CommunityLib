@@ -8,7 +8,7 @@
 
 --- Seaches all entities of the player.
 --- @param _PlayerID integer ID of player
---- @param _WithoutDefeatResistant boolean Ignore not defeat relevant entities
+--- @param _WithoutDefeatResistant boolean Ignore entities that survive defeat
 --- @return table Results List of entities
 function SearchEntities(_PlayerID, _WithoutDefeatResistant)
     return {};
@@ -60,10 +60,15 @@ API.GetEntitiesOfCategoryInTerritory = SearchEntitiesOfCategoryInTerritory;
 
 --- Searches entities with a scriptname matching the pattern.
 ---
---- **Note**: See pattern matchin in Lua 5.1 for more information!
+--- <p><b>Note:</b> See pattern matchin in Lua 5.1 for more information!</p>
+--- 
+--- <b>Attention:</b> If this search is not limited to player entities, it 
+--- might cause frame rate drops.
+--- 
 --- @param _Pattern string Search pattern
 --- @return table Results List of entities
-function SearchEntitiesByScriptname(_Pattern)
+--- @param _PlayerEntitiesOnly boolean Ignore landscape objects (faster search)
+function SearchEntitiesByScriptname(_Pattern, _PlayerEntitiesOnly)
     return {};
 end
 API.SearchEntitiesByScriptname = SearchEntitiesByScriptname;
@@ -86,6 +91,9 @@ API.DropSearchFilter = DropSearchFilter;
 --- A filter is a function, which is called for each found entity to check
 --- if it belongs to the result set. The filtering is done by passing the
 --- name under which the function was saved.
+--- 
+--- <p><b>Attention:</b> If this search is not limited to player entities, it 
+--- might cause frame rate drops.</p>
 ---
 --- #### Example:
 --- This filter accepts all entities of player 1.
@@ -103,7 +111,8 @@ API.DropSearchFilter = DropSearchFilter;
 --- 
 --- @param _Filter string Name of filter
 --- @return table Results List of entities
-function CommenceEntitySearch(_Filter)
+--- @param _PlayerEntitiesOnly boolean Ignore landscape objects (faster search)
+function CommenceEntitySearch(_Filter, _PlayerEntitiesOnly)
     return {};
 end
 API.CommenceEntitySearch = CommenceEntitySearch;
