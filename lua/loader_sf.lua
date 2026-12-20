@@ -5,7 +5,7 @@ Lib = {
             "script/",
         },
 
-        Version = "4.5.1",
+        Version = "4.5.2",
         Root = "S6CommunityLib/lua",
         IsLocalEnv = GUI ~= nil,
         IsHistoryEdition = false,
