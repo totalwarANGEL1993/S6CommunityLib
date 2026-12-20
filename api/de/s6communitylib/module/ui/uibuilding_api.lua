@@ -151,10 +151,12 @@ API.SetDowngradeCosts = SetDowngradeBuildingCost;
 API.SetDowngradeBuildingCost = SetDowngradeBuildingCost;
 
 --- Aktiviert das Reservieren von Waren am Gebäude.
+--- <p>Legacy Feature aus dem NEP.</p>
 --- <p>
---- <b>Achtung</b>: Waren können nicht für einzelne Gebäude reserviert werden.
---- Die Waren werden in allen Gebäuden reserviert. Diese Funktion ist also
---- identisch zum Produktionsmenü!
+--- <b>Waren können nicht für einzelne Gebäude reserviert werden.
+--- Die Waren werden in allen Gebäuden reserviert. Diese Feature ist 
+--- identisch zum Produktionsmenü und bringt keinen Mehrwert!</b>
+--- </p>
 function ActivateSingleReserveBuilding()
 end
 API.ActivateSingleReserveBuilding = ActivateSingleReserveBuilding;

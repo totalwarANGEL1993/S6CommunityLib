@@ -152,10 +152,11 @@ API.SetDowngradeCosts = SetDowngradeBuildingCost;
 API.SetDowngradeBuildingCost = SetDowngradeBuildingCost;
 
 --- Activates the reservation of goods direcrly at the building.
---- <p>
---- <b>Attention</b>: Goods can not be locked for a single building. Instead
---- they will be locked in all buildings. This is virtually the same as the
---- production menu can do!
+--- <p>Legacy Feature from the original NEP.</p>
+--- <b>Goods cannot be reserved for individual buildings.
+--- Goods are reserved across all buildings. This feature is
+--- identical to the production menu and offers no added value!</b>
+--- </p>
 function ActivateSingleReserveBuilding()
 end
 API.ActivateSingleReserveBuilding = ActivateSingleReserveBuilding;

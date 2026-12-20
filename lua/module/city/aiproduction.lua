@@ -17,6 +17,7 @@ function Lib.AIProduction.Global:Initialize()
         for PlayerID = 1, 8 do
             self.PlayerData[PlayerID] = {};
         end
+        self:OverwriteManager();
 
         -- Garbage collection
         Lib.AIProduction.Local = nil;
@@ -26,10 +27,10 @@ end
 
 function Lib.AIProduction.Global:OverwriteManager()
     ManageNPCPlayersProduction = function(_PlayerID, _GoodBlackList)
+        local this = Lib.AIProduction.Global;
         if not this.PlayerData[_PlayerID] then
             return;
         end
-        Lib.AIProduction.AquireContext();
         this:FillPlayersOutstock(_PlayerID);
         if Logic.GetTime() % 10 == _PlayerID then
             local CityBuildings = {Logic.GetPlayerEntitiesInCategory(_PlayerID, EntityCategories.CityBuilding)};
@@ -42,7 +43,6 @@ function Lib.AIProduction.Global:OverwriteManager()
             this:ManageBuildingResources(_PlayerID, _GoodBlackList);
             this:ManageSpouseAttraction(_PlayerID, _GoodBlackList);
         end
-        Lib.Construction.ReleaseContext();
     end
 end
 

@@ -2,7 +2,7 @@ Lib.Register("comfort/GetTerritoryID");
 
 function GetTerritoryID(_Name)
     for _, TerritoryID in ipairs{Logic.GetTerritories()} do
-        if _Name == Logic.GetTerritoryName(TerritoryID) then
+        if _Name == Logic.GetTerritoryName(TerritoryID) or _Name == TerritoryID then
             return TerritoryID;
         end
     end

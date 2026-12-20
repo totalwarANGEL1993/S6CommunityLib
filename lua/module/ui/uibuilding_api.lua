@@ -3,10 +3,7 @@ Lib.Register("module/ui/UIBuilding_API");
 
 function AddBuildingButtonAtPosition(_X, _Y, _Action, _Tooltip, _Update)
     assert(IsLocalScript());
-    Lib.UIBuilding.AquireContext();
-    local Button = this:AddButtonBinding(0, _X, _Y, _Action, _Tooltip, _Update);
-    Lib.UIBuilding.ReleaseContext();
-    return Button;
+    return Lib.UIBuilding.Local:AddButtonBinding(0, _X, _Y, _Action, _Tooltip, _Update);
 end
 API.AddBuildingButtonAtPosition = AddBuildingButtonAtPosition;
 
@@ -18,10 +15,7 @@ API.AddBuildingButton = AddBuildingButton;
 
 function AddBuildingButtonByTypeAtPosition(_Type, _X, _Y, _Action, _Tooltip, _Update)
     assert(IsLocalScript());
-    Lib.UIBuilding.AquireContext();
-    local Button = this:AddButtonBinding(_Type, _X, _Y, _Action, _Tooltip, _Update);
-    Lib.UIBuilding.ReleaseContext();
-    return Button;
+    return Lib.UIBuilding.Local:AddButtonBinding(_Type, _X, _Y, _Action, _Tooltip, _Update);
 end
 API.AddBuildingButtonByTypeAtPosition = AddBuildingButtonByTypeAtPosition;
 
@@ -33,10 +27,7 @@ API.AddBuildingButtonByType = AddBuildingButtonByType;
 
 function AddBuildingButtonByEntityAtPosition(_ScriptName, _X, _Y, _Action, _Tooltip, _Update)
     assert(IsLocalScript());
-    Lib.UIBuilding.AquireContext();
-    local Button = this:AddButtonBinding(_ScriptName, _X, _Y, _Action, _Tooltip, _Update);
-    Lib.UIBuilding.ReleaseContext();
-    return Button;
+    return Lib.UIBuilding.Local:AddButtonBinding(_ScriptName, _X, _Y, _Action, _Tooltip, _Update);
 end
 API.AddBuildingButtonByEntityAtPosition = AddBuildingButtonByEntityAtPosition;
 
@@ -48,26 +39,20 @@ API.AddBuildingButtonByEntity = AddBuildingButtonByEntity;
 
 function DropBuildingButton(_ID)
     assert(IsLocalScript());
-    Lib.UIBuilding.AquireContext();
-    this:RemoveButtonBinding(0, _ID);
-    Lib.UIBuilding.ReleaseContext();
+    Lib.UIBuilding.Local:RemoveButtonBinding(0, _ID);
 end
 API.RemoveCustomBuildingButton = DropBuildingButton;
 API.DropBuildingButton = DropBuildingButton;
 
 function DropBuildingButtonFromType(_Type, _ID)
     assert(IsLocalScript());
-    Lib.UIBuilding.AquireContext();
-    this:RemoveButtonBinding(_Type, _ID);
-    Lib.UIBuilding.ReleaseContext();
+    Lib.UIBuilding.Local:RemoveButtonBinding(_Type, _ID);
 end
 API.DropBuildingButtonFromType = DropBuildingButtonFromType;
 
 function DropBuildingButtonFromEntity(_ScriptName, _ID)
     assert(IsLocalScript());
-    Lib.UIBuilding.AquireContext();
-    this:RemoveButtonBinding(_ScriptName, _ID);
-    Lib.UIBuilding.ReleaseContext();
+    Lib.UIBuilding.Local:RemoveButtonBinding(_ScriptName, _ID);
 end
 API.DropBuildingButtonFromEntity = DropBuildingButtonFromEntity;
 

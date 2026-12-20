@@ -4,30 +4,27 @@ Lib.Register("module/mode/SettlementLimitation_API");
 function ActivateSettlementLimitation(_Flag)
     if not IsLocalScript() then
         ExecuteLocal("ActivateSettlementLimitation(%s)", tostring(_Flag == true));
+        return;
     end
-    Lib.SettlementLimitation.AquireContext();
-    this.Active = _Flag == true;
-    Lib.SettlementLimitation.ReleaseContext();
+    Lib.SettlementLimitation.Local.Active = _Flag == true;
 end
 API.ActivateSettlementLimitation = ActivateSettlementLimitation;
 
 function UseWallUpkeepCosts(_Flag)
     if not IsLocalScript() then
         ExecuteLocal("UseWallUpkeepCosts(%s)", tostring(_Flag == true));
+        return;
     end
-    Lib.SettlementLimitation.AquireContext();
-    this.WallUpkeepCosts = _Flag == true;
-    Lib.SettlementLimitation.ReleaseContext();
+    Lib.SettlementLimitation.Local.WallUpkeepCosts = _Flag == true;
 end
 API.UseWallUpkeepCosts = UseWallUpkeepCosts;
 
 function UseWallDeteriation(_Flag)
     if not IsLocalScript() then
         ExecuteLocal("UseWallDeteriation(%s)", tostring(_Flag == true));
+        return;
     end
-    Lib.SettlementLimitation.AquireContext();
-    this.WallDeteriation = _Flag == true;
-    Lib.SettlementLimitation.ReleaseContext();
+    Lib.SettlementLimitation.Local.WallDeteriation = _Flag == true;
 end
 API.UseWallDeteriation = UseWallDeteriation;
 
@@ -38,7 +35,7 @@ function RequireTitleToDevelopTerritory(_Title)
         CreateTechnologyKnightTitleTable()
     ]], _Title);
     table.insert(NeedsAndRightsByKnightTitle[_Title][4], 1, Technologies.R_RuralLogistics);
-    CreateTechnologyKnightTitleTable()
+    CreateTechnologyKnightTitleTable();
     for i= 1, 8 do
         Logic.TechnologySetState(i, Technologies.R_RuralLogistics, 0);
     end
@@ -55,10 +52,9 @@ function SetTerritoryBuildingLimit(_PlayerID, _Territory, _Limit)
     local TerritoryID = GetTerritoryID(_Territory);
     if not IsLocalScript() then
         ExecuteLocal("SetTerritoryBuildingLimit(%d,%d,%d)", _PlayerID, TerritoryID, _Limit);
+        return;
     end
-    Lib.SettlementLimitation.AquireContext();
-    this.TerritoryRestriction[_PlayerID][TerritoryID] = _Limit;
-    Lib.SettlementLimitation.ReleaseContext();
+    Lib.SettlementLimitation.Local.TerritoryRestriction[_PlayerID][TerritoryID] = _Limit;
 end
 API.SetTerritoryBuildingLimit = SetTerritoryBuildingLimit;
 
@@ -66,13 +62,12 @@ function SetTerritoryBuildingTypeLimit(_PlayerID, _Territory, _Type, _Limit)
     local TerritoryID = GetTerritoryID(_Territory);
     if not IsLocalScript() then
         ExecuteLocal("SetTerritoryBuildingTypeLimit(%d,%d,%d,%d)", _PlayerID, TerritoryID, _Type, _Limit);
+        return;
     end
-    Lib.SettlementLimitation.AquireContext();
-    if not this.TerritoryTypeRestriction[_PlayerID][TerritoryID] then
-        this.TerritoryTypeRestriction[_PlayerID][TerritoryID] = {};
+    if not Lib.SettlementLimitation.Local.TerritoryTypeRestriction[_PlayerID][TerritoryID] then
+        Lib.SettlementLimitation.Local.TerritoryTypeRestriction[_PlayerID][TerritoryID] = {};
     end
-    this.TerritoryTypeRestriction[_PlayerID][TerritoryID][_Type] = _Limit;
-    Lib.SettlementLimitation.ReleaseContext();
+    Lib.SettlementLimitation.Local.TerritoryTypeRestriction[_PlayerID][TerritoryID][_Type] = _Limit;
 end
 API.SetTerritoryBuildingTypeLimit = SetTerritoryBuildingTypeLimit;
 
@@ -80,10 +75,9 @@ function ClearTerritoryBuildingLimit(_PlayerID, _Territory)
     local TerritoryID = GetTerritoryID(_Territory);
     if not IsLocalScript() then
         ExecuteLocal("SetTerritoryBuildingTypeLimit(%d,%d)", _PlayerID, TerritoryID);
+        return;
     end
-    Lib.SettlementLimitation.AquireContext();
-    this.TerritoryRestriction[_PlayerID][TerritoryID] = nil;
-    Lib.SettlementLimitation.ReleaseContext();
+    Lib.SettlementLimitation.Local.TerritoryRestriction[_PlayerID][TerritoryID] = nil;
 end
 API.ClearTerritoryBuildingLimit = ClearTerritoryBuildingLimit;
 
@@ -91,13 +85,12 @@ function ClearTerritoryBuildingTypeLimit(_PlayerID, _Territory, _Type)
     local TerritoryID = GetTerritoryID(_Territory);
     if not IsLocalScript() then
         ExecuteLocal("ClearTerritoryBuildingTypeLimit(%d,%d,%d)", _PlayerID, TerritoryID, _Type);
+        return;
     end
-    Lib.SettlementLimitation.AquireContext();
-    if not this.TerritoryTypeRestriction[_PlayerID][TerritoryID] then
-        this.TerritoryTypeRestriction[_PlayerID][TerritoryID] = {};
+    if not Lib.SettlementLimitation.Local.TerritoryTypeRestriction[_PlayerID][TerritoryID] then
+        Lib.SettlementLimitation.Local.TerritoryTypeRestriction[_PlayerID][TerritoryID] = {};
     end
-    this.TerritoryTypeRestriction[_PlayerID][TerritoryID][_Type] = nil;
-    Lib.SettlementLimitation.ReleaseContext();
+    Lib.SettlementLimitation.Local.TerritoryTypeRestriction[_PlayerID][TerritoryID][_Type] = nil;
 end
 API.ClearTerritoryBuildingTypeLimit = ClearTerritoryBuildingTypeLimit;
 
@@ -110,10 +103,9 @@ function SetTerritoryDevelopmentCost(_CostType1, _Amount1, _CostType2, _Amount2)
             tostring(_CostType2 or nil),
             tostring(_Amount2 or nil)
         );
+        return;
     end
-    Lib.SettlementLimitation.AquireContext();
-    this.DevelopTerritoryCosts = {_CostType1, _Amount1, _CostType2, _Amount2};
-    Lib.SettlementLimitation.ReleaseContext();
+    Lib.SettlementLimitation.Local.DevelopTerritoryCosts = {_CostType1, _Amount1, _CostType2, _Amount2};
 end
 API.SetTerritoryDevelopmentCost = SetTerritoryDevelopmentCost;
 

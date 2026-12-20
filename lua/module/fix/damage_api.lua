@@ -6,16 +6,14 @@ function SetEntityTypeDamage(_Type, _Damage, ...)
     assert(type(_Damage) == "number");
     local Categories = {...};
 
-    Lib.Damage.AquireContext();
-    this.EntityTypeDamage[_Type] = this.EntityTypeDamage[_Type] or {};
+    Lib.Damage.Global.EntityTypeDamage[_Type] = Lib.Damage.Global.EntityTypeDamage[_Type] or {};
     if #Categories ~= 0 then
         for i= 1, #Categories do
-            this.EntityTypeDamage[_Type][Categories[i]] = _Damage;
+            Lib.Damage.Global.EntityTypeDamage[_Type][Categories[i]] = _Damage;
         end
     else
-        this.EntityTypeDamage[_Type][0] = _Damage;
+        Lib.Damage.Global.EntityTypeDamage[_Type][0] = _Damage;
     end
-    Lib.Damage.ReleaseContext();
 end
 API.SetEntityTypeDamage = SetEntityTypeDamage;
 
@@ -24,61 +22,49 @@ function SetEntityNameDamage(_Name, _Damage, ...)
     assert(type(_Damage) == "number");
     local Categories = {...};
 
-    Lib.Damage.AquireContext();
-    this.EntityNameDamage[_Name] = this.EntityNameDamage[_Name] or {};
+    Lib.Damage.Global.EntityNameDamage[_Name] = Lib.Damage.Global.EntityNameDamage[_Name] or {};
     if #Categories ~= 0 then
         for i= 1, #Categories do
-            this.EntityNameDamage[_Name][Categories[i]] = _Damage;
+            Lib.Damage.Global.EntityNameDamage[_Name][Categories[i]] = _Damage;
         end
     else
-        this.EntityNameDamage[_Name][0] = _Damage;
+        Lib.Damage.Global.EntityNameDamage[_Name][0] = _Damage;
     end
-    Lib.Damage.ReleaseContext();
 end
 API.SetEntityNameDamage = SetEntityNameDamage;
 
 function SetEntityTypeArmor(_Type, _Armor)
     assert(not IsLocalScript());
     assert(type(_Armor) == "number");
-    Lib.Damage.AquireContext();
-    this.EntityTypeArmor[_Type] = _Armor;
-    Lib.Damage.ReleaseContext();
+    Lib.Damage.Global.EntityTypeArmor[_Type] = _Armor;
 end
 API.SetEntityTypeArmor = SetEntityTypeArmor;
 
 function SetEntityNameArmor(_Name, _Armor)
     assert(not IsLocalScript());
     assert(type(_Armor) == "number");
-    Lib.Damage.AquireContext();
-    this.EntityNameArmor[_Name] = _Armor;
-    Lib.Damage.ReleaseContext();
+    Lib.Damage.Global.EntityNameArmor[_Name] = _Armor;
 end
 API.SetEntityNameArmor = SetEntityNameArmor;
 
 function SetTerritoryBonus(_PlayerID, _Bonus)
     assert(not IsLocalScript());
-    assert(type(_Bonus) == "number");
-    Lib.Damage.AquireContext();
-    this.TerritoryBonus[_PlayerID] = _Bonus or 1;
-    Lib.Damage.ReleaseContext();
+    assert(type(_Bonus) == "number", "The territory bonus must be a number!");
+    Lib.Damage.Global.TerritoryBonus[_PlayerID] = _Bonus or 1;
 end
 API.SetTerritoryBonus = SetTerritoryBonus;
 
 function SetHeightModifier(_PlayerID, _Bonus)
     assert(not IsLocalScript());
-    assert(type(_Bonus) == "number");
-    Lib.Damage.AquireContext();
-    this.HeightModifier[_PlayerID] = _Bonus or 1;
-    Lib.Damage.ReleaseContext();
+    assert(type(_Bonus) == "number", "The hight modifier must be a number!");
+    Lib.Damage.Global.HeightModifier[_PlayerID] = _Bonus or 1;
 end
 API.SetHeightModifier = SetHeightModifier;
 
 function IsInvulnerable(_Entity)
     local Result = false;
     if not IsLocalScript() then
-        Lib.Damage.AquireContext();
-        Result = this.InvulnerableList[GetID(_Entity)] ~= nil;
-        Lib.Damage.ReleaseContext();
+        Result = Lib.Damage.Global.InvulnerableList[GetID(_Entity)] ~= nil;
     end
     return Result;
 end

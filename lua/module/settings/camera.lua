@@ -161,17 +161,13 @@ function Lib.Camera.Local:ActivateExtendedZoom(_PlayerID)
         return;
     end
     if not self.ExtendedZoomActive then
-        SendReportToGlobal(Report.ExtendedZoomDeactivated, _PlayerID);
-    end
-    self.ExtendedZoomActive = true;
-    if SetCameraProperties then
-        SetCameraProperties(self.CameraExtendedZoom[1][1], self.CameraExtendedZoom[1][3]);
-    else
+        self.ExtendedZoomActive = true;
         Camera.RTS_SetZoomFactorMax(self.CameraExtendedZoom[1][1]);
         Camera.RTS_SetZoomFactorMin(self.CameraExtendedZoom[1][3]);
         self:UpdateCamera(self.CameraExtendedZoom[1][1], self.CameraExtendedZoom[1][3]);
+        SendReportToGlobal(Report.ExtendedZoomActivated, _PlayerID);
+        SendReport(Report.ExtendedZoomActivated, _PlayerID);
     end
-    SendReportToGlobal(Report.ExtendedZoomDeactivated, _PlayerID);
 end
 
 function Lib.Camera.Local:DeactivateExtendedZoom(_PlayerID)
@@ -179,15 +175,12 @@ function Lib.Camera.Local:DeactivateExtendedZoom(_PlayerID)
         return;
     end
     if self.ExtendedZoomActive then
-        SendReportToGlobal(Report.ExtendedZoomActivated, _PlayerID);
-    end
-    self.ExtendedZoomActive = false;
-    if SetCameraProperties then
-        SetCameraProperties(self.CameraNormalZoom[1][1], self.CameraNormalZoom[1][3]);
-    else
+        self.ExtendedZoomActive = false;
         Camera.RTS_SetZoomFactorMax(self.CameraNormalZoom[1][1]);
         Camera.RTS_SetZoomFactorMin(self.CameraNormalZoom[1][3]);
         self:UpdateCamera(self.CameraNormalZoom[1][1], self.CameraNormalZoom[1][3]);
+        SendReportToGlobal(Report.ExtendedZoomDeactivated, _PlayerID);
+        SendReport(Report.ExtendedZoomDeactivated, _PlayerID);
     end
 end
 

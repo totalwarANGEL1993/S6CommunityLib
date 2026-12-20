@@ -9,8 +9,6 @@ Lib.Core.Local = {
     IsInstalled = false;
 };
 
-CONST_CURRENT_MODULE_CONTEXT = {};
-
 Lib.Require("comfort/IsHistoryEdition");
 Lib.Require("comfort/IsMultiplayer");
 Lib.Require("comfort/IsLocalScript");
@@ -70,13 +68,6 @@ function Lib.Core.Global:Initialize()
             local Name = Lib.Core.ModuleList[i];
             Lib[Name].Global.Name = Name;
 
-            Lib[Name].AquireContext = function()
-                return Lib.Core.Global:AquireContext(Lib[Name].Global);
-            end
-            Lib[Name].ReleaseContext = function()
-                return Lib.Core.Global:ReleaseContext(Lib[Name].Global);
-            end
-
             if Lib[Name].Global and Lib[Name].Global.Initialize then
                 Lib[Name].Global:Initialize();
             end
@@ -109,13 +100,6 @@ function Lib.Core.Global:OnSaveGameLoaded()
     -- Restore modules
     for i= 1, #Lib.Core.ModuleList do
         local Name = Lib.Core.ModuleList[i];
-
-        Lib[Name].AquireContext = function()
-            return Lib.Core.Global:AquireContext(Lib[Name].Global);
-        end
-        Lib[Name].ReleaseContext = function()
-            return Lib.Core.Global:ReleaseContext(Lib[Name].Global);
-        end
 
         if Lib[Name].Global and Lib[Name].Global.OnSaveGameLoaded then
             Lib[Name].Global:OnSaveGameLoaded();
@@ -179,24 +163,6 @@ function Lib.Core.Global:ExecuteLocal(_Command, ...)
     Logic.ExecuteInLuaLocalState(CommandString);
 end
 
-function Lib.Core.Global:AquireContext(_Module)
-    local Name = (type(_Module) == "table" and _Module.Name) or _Module;
-    assert(Lib[Name] ~= nil);
-    table.insert(CONST_CURRENT_MODULE_CONTEXT, Lib[Name].Global);
-    local Frame = #CONST_CURRENT_MODULE_CONTEXT;
-    this = CONST_CURRENT_MODULE_CONTEXT[Frame];
-end
-
-function Lib.Core.Global:ReleaseContext(_Module)
-    local Name = (type(_Module) == "table" and _Module.Name) or _Module;
-    assert(Lib[Name] ~= nil);
-    local Frame = #CONST_CURRENT_MODULE_CONTEXT;
-    Lib[Name].Global = CONST_CURRENT_MODULE_CONTEXT[Frame];
-    table.remove(CONST_CURRENT_MODULE_CONTEXT);
-    Frame = #CONST_CURRENT_MODULE_CONTEXT;
-    this = CONST_CURRENT_MODULE_CONTEXT[Frame];
-end
-
 -- -------------------------------------------------------------------------- --
 
 function Lib.Core.Global:InitEscapeHandler()
@@ -246,13 +212,6 @@ function Lib.Core.Local:Initialize()
             local Name = Lib.Core.ModuleList[i];
             Lib[Name].Local.Name = Name;
 
-            Lib[Name].AquireContext = function()
-                return Lib.Core.Local:AquireContext(Lib[Name].Local);
-            end
-            Lib[Name].ReleaseContext = function()
-                return Lib.Core.Local:ReleaseContext(Lib[Name].Local);
-            end
-
             if Lib[Name].Local and Lib[Name].Local.Initialize then
                 Lib[Name].Local:Initialize();
             end
@@ -283,13 +242,6 @@ function Lib.Core.Local:OnSaveGameLoaded()
     -- Restore modules
     for i= 1, #Lib.Core.ModuleList do
         local Name = Lib.Core.ModuleList[i];
-
-        Lib[Name].AquireContext = function()
-            return Lib.Core.Local:AquireContext(Lib[Name].Local);
-        end
-        Lib[Name].ReleaseContext = function()
-            return Lib.Core.Local:ReleaseContext(Lib[Name].Local);
-        end
 
         if Lib[Name].Local and Lib[Name].Local.OnSaveGameLoaded then
             Lib[Name].Local:OnSaveGameLoaded();
@@ -346,24 +298,6 @@ function Lib.Core.Local:ExecuteGlobal(_Command, ...)
         CommandString = CommandString:format(unpack(arg));
     end
     GUI.SendScriptCommand(CommandString);
-end
-
-function Lib.Core.Local:AquireContext(_Module)
-    local Name = (type(_Module) == "table" and _Module.Name) or _Module;
-    assert(Lib[Name] ~= nil);
-    table.insert(CONST_CURRENT_MODULE_CONTEXT, Lib[Name].Local);
-    local Frame = #CONST_CURRENT_MODULE_CONTEXT;
-    this = CONST_CURRENT_MODULE_CONTEXT[Frame];
-end
-
-function Lib.Core.Local:ReleaseContext(_Module)
-    local Name = (type(_Module) == "table" and _Module.Name) or _Module;
-    assert(Lib[Name] ~= nil);
-    local Frame = #CONST_CURRENT_MODULE_CONTEXT;
-    Lib[Name].Local = CONST_CURRENT_MODULE_CONTEXT[Frame];
-    table.remove(CONST_CURRENT_MODULE_CONTEXT);
-    Frame = #CONST_CURRENT_MODULE_CONTEXT;
-    this = CONST_CURRENT_MODULE_CONTEXT[Frame];
 end
 
 -- -------------------------------------------------------------------------- --

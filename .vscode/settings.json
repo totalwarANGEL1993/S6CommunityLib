@@ -273,7 +273,8 @@
         "GetBuildingIDAlsoWhenWorkerIsSelected",
         "g_OverrideTextKeyPattern",
         "FillOutStocksOfPlayer",
-        "CanGoodBeAdded"
+        "CanGoodBeAdded",
+        "LockedKnightTitles"
     ],
     "Lua.workspace.ignoreDir": [
         "demo",

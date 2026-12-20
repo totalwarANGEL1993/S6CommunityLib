@@ -6,9 +6,7 @@ function DisableReleaseThieves(_Flag)
         ExecuteLocal([[DisableReleaseThieves(%s)]], tostring(_Flag));
         return;
     end
-    Lib.EntitySelection.AquireContext();
-    this.ThiefRelease = not _Flag;
-    Lib.EntitySelection.ReleaseContext();
+    Lib.EntitySelection.Local.ThiefRelease = not _Flag;
 end
 API.DisableReleaseThieves = DisableReleaseThieves;
 
@@ -17,9 +15,7 @@ function DisableReleaseSiegeEngines(_Flag)
         ExecuteLocal([[DisableReleaseSiegeEngines(%s)]], tostring(_Flag));
         return;
     end
-    Lib.EntitySelection.AquireContext();
-    this.SiegeEngineRelease = not _Flag;
-    Lib.EntitySelection.ReleaseContext();
+    Lib.EntitySelection.Local.SiegeEngineRelease = not _Flag;
 end
 API.DisableReleaseSiegeEngines = DisableReleaseSiegeEngines;
 
@@ -28,9 +24,7 @@ function DisableReleaseSoldiers(_Flag)
         ExecuteLocal([[DisableReleaseSoldiers(%s)]], tostring(_Flag));
         return;
     end
-    Lib.EntitySelection.AquireContext();
-    this.MilitaryRelease = not _Flag;
-    Lib.EntitySelection.ReleaseContext();
+    Lib.EntitySelection.Local.MilitaryRelease = not _Flag;
 end
 API.DisableReleaseSoldiers = DisableReleaseSoldiers;
 
