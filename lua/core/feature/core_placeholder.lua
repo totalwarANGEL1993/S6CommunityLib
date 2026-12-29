@@ -172,9 +172,10 @@ function Lib.Core.Placeholder:Localize(_Text)
             end
         end
     else
+        --- @diagnostic disable-next-line: cast-local-type
         LocalizedText = tostring(_Text);
     end
-    return LocalizedText;
+    return LocalizedText or "";
 end
 
 function Lib.Core.Placeholder:ConvertPlaceholders(_Text)

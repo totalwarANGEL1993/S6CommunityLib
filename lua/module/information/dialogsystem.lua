@@ -818,10 +818,11 @@ function Lib.DialogSystem.Local:DisplayPageText(_PlayerID, _PageID)
     XGUIEng.ShowWidget(SubtitlesWidget.. "/VoiceText1", 1);
     XGUIEng.ShowWidget(SubtitlesWidget.. "/BG", 1);
 
-    local Text = ConvertPlaceholders(Localize(Page.Text));
+    local Text = Page.Text;
     if Text:find("^[A-Za-z0-9_]+/[A-Za-z0-9_]+$") then
         Text = GetStringText(Text);
     end
+    Text = ConvertPlaceholders(Localize(Text));
     local Extension = "";
     if not Page.AutoSkip and not Page.MC then
         Extension = GetStringText("Lib_Strings/Information_DialogSystem_Continue");

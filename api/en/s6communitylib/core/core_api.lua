@@ -454,7 +454,7 @@ API.ConvertFloatToInteger = ConvertFloatToInteger;
 
 --- Localizes the passed text or table. 
 --- @param _Text any Text to localize
---- @return any Localized Localized text
+--- @return string Localized Localized text
 function Localize(_Text)
     return "";
 end

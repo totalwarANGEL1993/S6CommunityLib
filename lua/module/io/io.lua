@@ -652,21 +652,27 @@ function Lib.IO.Local:OverrideGameFunctions()
             or Logic.InteractiveObjectGetAvailability(ObjectID) == false then
                 Key = "InteractiveObjectNotAvailable";
             end
-            Title = ConvertPlaceholders(Localize(CONST_IO[ScriptName].Title or Title));
+
+            Title = Localize(CONST_IO[ScriptName].Title or Title);
             if Title and Title:find("^[A-Za-z0-9_]+/[A-Za-z0-9_]+$") then
                 Title = GetStringText(Title);
             end
-            Text = ConvertPlaceholders(Localize(CONST_IO[ScriptName].Text or Text));
+            Title = ConvertPlaceholders(Title);
+
+            Text = Localize(CONST_IO[ScriptName].Text or Text);
             if Text and Text:find("^[A-Za-z0-9_]+/[A-Za-z0-9_]+$") then
                 Text = GetStringText(Text);
             end
+            Title = ConvertPlaceholders(Text);
+
             Disabled = CONST_IO[ScriptName].DisabledText or Disabled;
             if Disabled then
-                Disabled = ConvertPlaceholders(Localize(Disabled));
                 if Disabled and Disabled:find("^[A-Za-z0-9_]+/[A-Za-z0-9_]+$") then
                     Disabled = GetStringText(Disabled);
                 end
+                Disabled = ConvertPlaceholders(Localize(Disabled));
             end
+
             Costs = CONST_IO[ScriptName].Costs;
             if Costs and Costs[1] and Costs[1] ~= Goods.G_Gold and Logic.GetGoodCategoryForGoodType(Costs[1]) ~= GoodCategories.GC_Resource then
                 CheckSettlement = true;

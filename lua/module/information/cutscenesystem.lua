@@ -565,10 +565,11 @@ function Lib.CutsceneSystem.Local:DisplayPageTitle(_PlayerID, _PageID)
     local TitleWidget = "/InGame/ThroneRoom/Main/DialogTopChooseKnight/ChooseYourKnight";
     XGUIEng.SetText(TitleWidget, "");
     if Page.Title then
-        local Title = ConvertPlaceholders(Localize(Page.Title));
+        local Title = Page.Title;
         if Title:find("^[A-Za-z0-9_]+/[A-Za-z0-9_]+$") then
             Title = GetStringText(Title);
         end
+        Title = ConvertPlaceholders(Title);
         if Title:sub(1, 1) ~= "{" then
             Title = "{@color:255,250,0,255}{center}" ..Title;
         end
@@ -581,10 +582,11 @@ function Lib.CutsceneSystem.Local:DisplayPageText(_PlayerID, _PageID)
     local TextWidget = "/InGame/ThroneRoom/Main/MissionBriefing/Text";
     XGUIEng.SetText(TextWidget, "");
     if Page.Text then
-        local Text = ConvertPlaceholders(Localize(Page.Text));
+        local Text = Page.Text;
         if Text:find("^[A-Za-z0-9_]+/[A-Za-z0-9_]+$") then
             Text = GetStringText(Text);
         end
+        Text = ConvertPlaceholders(Localize(Text));
         if Text:sub(1, 1) ~= "{" then
             Text = "{center}" ..Text;
         end
