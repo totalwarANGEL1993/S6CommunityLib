@@ -13,7 +13,7 @@ function ReplaceEntity(_Entity, _Type, _NewOwner)
     DestroyEntity(ID1);
     local ID2 = Logic.CreateEntity(_Type, pos.X, pos.Y, orientation, player);
     Logic.SetEntityName(ID2, name);
-    if Logic.IsSettler(ID2) == 1 then
+    if Logic.IsSettler(ID2) == 1 and player > 0 then
         Logic.SetTaskList(ID2, TaskLists.TL_NPC_IDLE);
     end
     return ID2;
